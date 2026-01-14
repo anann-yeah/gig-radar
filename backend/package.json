@@ -1,0 +1,14 @@
+{
+  "name": "gig-backend",
+  "module": "src/index.ts",
+  "type": "module",
+  "dependencies": {
+    "@elysiajs/cors": "latest",
+    "elysia": "latest",
+    "surrealdb": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.7",
+    "bun-types": "latest"
+  }
+}

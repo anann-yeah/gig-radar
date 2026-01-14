@@ -1,0 +1,54 @@
+services:
+  # 1. Database: SurrealDB
+  db:
+    image: surrealdb/surrealdb:latest
+    user: root
+    entrypoint:
+      - /surreal
+      - start
+      - --user
+      - root
+      - --pass
+      - root
+      - --bind
+      - 0.0.0.0:8000
+      - file:/data/database.db
+    ports:
+      - "8000:8000"
+    volumes:
+      - surreal-data:/data
+    networks:
+      - gig-net
+
+  # 2. Backend: Bun + ElysiaJS
+  backend:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+    environment:
+      - DB_HOST=ws://db:8000
+      - DB_USER=root
+      - DB_PASS=root
+      - DB_NS=test
+      - DB_DB=test
+    networks:
+      - gig-net
+
+  # 3. Frontend: Svelte + Vite
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:3000
+    networks:
+      - gig-net
+
+volumes:
+  surreal-data: # Named volume for persistence
+
+networks:
+  gig-net:
+    driver: bridge

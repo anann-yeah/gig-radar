@@ -1,0 +1,19 @@
+body { margin: 0; font-family: 'Segoe UI', sans-serif; overflow: hidden; }
+#app { display: flex; height: 100vh; width: 100vw; }
+.sidebar {
+    width: 350px; background: #f9f9f9; border-right: 1px solid #ddd;
+    display: flex; flex-direction: column; padding: 20px; box-sizing: border-box;
+    z-index: 1000; box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+}
+.map-container { flex-grow: 1; z-index: 1; }
+h1 { font-size: 1.2rem; color: #333; margin-top: 0; }
+.form-group { margin-bottom: 10px; }
+input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;}
+button.deploy { width: 100%; padding: 10px; background: #222; color: #fff; border: none; cursor: pointer; border-radius: 4px; font-weight: bold;}
+button.deploy:hover { background: #000; }
+.gig-list { flex-grow: 1; overflow-y: auto; margin-top: 20px; border-top: 1px solid #eee; }
+.gig-item { background: #fff; padding: 15px; border-radius: 6px; margin-bottom: 10px; border: 1px solid #eee; box-shadow: 0 1px 3px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center;}
+.gig-info b { display: block; font-size: 0.95rem; }
+.gig-info span { font-size: 0.85rem; color: #666; }
+button.done { background: #e0e0e0; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8rem; color: #333;}
+button.done:hover { background: #d0d0d0; }
